@@ -1,0 +1,9 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: myapp:3.14t
+    env_file:
+      - .env
+    init: true
