@@ -1,0 +1,5 @@
+ARTICLES_TAG: str = "articles"
+ARTICLE_TAG: str = "article"
+URL_TAG: str = "url"
+BODY_TAG: str = "body"
+ID_TAG: str = "id"
