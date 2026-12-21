@@ -18,6 +18,4 @@
 
 ## Result Images
 
-![Sanity Check - via UI](<Sanity Check (UI).png>)
-
-![Sanity Check - via script](<Sanity Check (Script).png>)
+![Sanity Check - UI](<images/Sanity Check (UI).png>)
