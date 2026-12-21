@@ -6,3 +6,6 @@ upload:
 
 sanity:
 	@python sanity_check.py
+
+run:
+	@python main.py
