@@ -5,12 +5,14 @@ from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 
-GEMINI_API_KEY: str = "GEMINI_API_KEY"
-
 
 def main():
     load_dotenv()
-    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+    api_key = os.getenv("GEMINI_API_KEY")
+    system_prompt = os.getenv("SYSTEM_PROMPT")
+    client = genai.Client(api_key=api_key)
+    if system_prompt is not None:
+        system_prompt = system_prompt.strip()
     DISPLAY_NAME = "markdown-docs"
     for existing in client.file_search_stores.list():
         if existing.display_name == DISPLAY_NAME:
@@ -44,7 +46,9 @@ def main():
             op = client.operations.get(op)
         print(f"Indexed: {md_path}")
 
-    with open(".env", "a", encoding="utf-8") as f:
+    with open(".env", "w", encoding="utf-8") as f:
+        f.write(f'GEMINI_API_KEY="{api_key}"')
+        f.write(f'SYSTEM_PROMPT="{system_prompt}"')
         f.write(f'FILE_SEARCH_STORE_NAME="{store.name}"')
 
 
